@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Apoio ao Estudante — Quiz</title>
+  <meta name="description" content="Teste seus conhecimentos sobre bullying, cyberbullying e respeito com um quiz interativo de 5 perguntas." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+        <span class="brand-text">Portal de Apoio ao Estudante</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="escuta.html">Escuta Anônima</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="informacoes.html">Informações</a></li>
+          <li><a href="referencias.html">Referências</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-toolbar">
+        <div class="a11y-toolbar" role="group" aria-label="Preferências de acessibilidade">
+          <div class="font-controls" role="group" aria-label="Tamanho da fonte">
+            <button type="button" id="font-decrease" aria-label="Diminuir tamanho da fonte">A−</button>
+            <button type="button" id="font-reset" aria-label="Restaurar tamanho da fonte padrão">A</button>
+            <button type="button" id="font-increase" aria-label="Aumentar tamanho da fonte">A+</button>
+          </div>
+          <button type="button" id="contrast-toggle" class="a11y-btn" aria-pressed="false" aria-label="Ativar alto contraste">
+            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="dark-mode-toggle" class="a11y-btn" aria-pressed="false" aria-label="Ativar modo escuro">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <button type="button" class="hamburger" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Quiz</span>
+          <h1>Teste seus conhecimentos</h1>
+          <p>Responda 5 perguntas sobre bullying, cyberbullying e respeito para refletir sobre o assunto.</p>
+        </div>
+
+        <div class="quiz-wrapper reveal">
+          <div class="quiz-progress-label">
+            <span id="quiz-progress-label">Pergunta 1 de 5</span>
+            <span id="quiz-score-label"></span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="quiz-progress-fill"></div>
+          </div>
+
+          <!-- CARD DE PERGUNTA -->
+          <div class="quiz-card" id="quiz-card">
+            <h2 class="quiz-question" id="quiz-question">Carregando pergunta...</h2>
+            <div class="quiz-options" id="quiz-options"></div>
+            <p class="quiz-feedback" id="quiz-feedback"></p>
+            <div class="quiz-nav">
+              <button type="button" class="btn btn-primary" id="quiz-next" disabled>Próxima pergunta</button>
+            </div>
+          </div>
+
+          <!-- RESULTADO -->
+          <div class="quiz-card quiz-result" id="quiz-result">
+            <span class="eyebrow">Resultado</span>
+            <h2>Você concluiu o quiz!</h2>
+            <p class="result-score" id="quiz-score">0/5</p>
+            <p id="quiz-result-message"></p>
+            <div class="hero-actions" style="justify-content: center; margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" id="quiz-restart">
+                <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Refazer quiz
+              </button>
+              <a href="informacoes.html" class="btn btn-secondary">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i> Aprender mais
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <span class="brand-mark"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            Portal de Apoio ao Estudante
+          </div>
+          <p>Informação, respeito e acolhimento.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="escuta.html">Escuta</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="informacoes.html">Informações</a></li>
+            <li><a href="referencias.html">Referências</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Aviso importante</h4>
+          <div class="footer-warning">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <span>Este site é um projeto educacional. O canal de escuta apresentado é apenas uma simulação e não substitui serviços profissionais de apoio.</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Projeto acadêmico desenvolvido para fins educacionais.
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Voltar ao topo da página">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

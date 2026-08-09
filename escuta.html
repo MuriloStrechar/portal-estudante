@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal de Apoio ao Estudante — Escuta Anônima</title>
+  <meta name="description" content="Espaço de escuta anônima para estudantes: escreva o que está sentindo ou converse com o chat simulado de acolhimento." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+        <span class="brand-text">Portal de Apoio ao Estudante</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="escuta.html">Escuta Anônima</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="informacoes.html">Informações</a></li>
+          <li><a href="referencias.html">Referências</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-toolbar">
+        <div class="a11y-toolbar" role="group" aria-label="Preferências de acessibilidade">
+          <div class="font-controls" role="group" aria-label="Tamanho da fonte">
+            <button type="button" id="font-decrease" aria-label="Diminuir tamanho da fonte">A−</button>
+            <button type="button" id="font-reset" aria-label="Restaurar tamanho da fonte padrão">A</button>
+            <button type="button" id="font-increase" aria-label="Aumentar tamanho da fonte">A+</button>
+          </div>
+          <button type="button" id="contrast-toggle" class="a11y-btn" aria-pressed="false" aria-label="Ativar alto contraste">
+            <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="dark-mode-toggle" class="a11y-btn" aria-pressed="false" aria-label="Ativar modo escuro">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <button type="button" class="hamburger" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section" style="padding-bottom: 0;">
+      <div class="container">
+        <div class="section-heading reveal" style="margin-bottom: var(--space-md);">
+          <span class="eyebrow"><i class="fa-solid fa-ear-listen" aria-hidden="true"></i> Portal de Escuta</span>
+          <h1>Portal de Escuta</h1>
+          <p>Às vezes, falar é difícil. Aqui você pode escrever o que está acontecendo e organizar seus pensamentos.</p>
+        </div>
+
+        <div class="privacy-banner reveal">
+          <i class="fa-solid fa-lock" aria-hidden="true"></i>
+          <p><strong>Este espaço é uma simulação acadêmica.</strong> Nenhuma mensagem é armazenada ou enviada para a escola. Não informe dados pessoais.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYOUT: FORMULÁRIO + CHAT -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container listening-layout">
+
+        <!-- FORMULÁRIO -->
+        <div class="form-card reveal">
+          <h2 style="margin-bottom: var(--space-sm);"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i> Conte o que está acontecendo</h2>
+          <form id="listening-form" novalidate>
+            <div class="form-group">
+              <label for="listening-message">O que você gostaria de contar?</label>
+              <textarea
+                id="listening-message"
+                name="listening-message"
+                maxlength="800"
+                placeholder="Escreva aqui, com calma. Não é preciso se identificar."
+                aria-describedby="char-counter"
+              ></textarea>
+              <div class="char-counter" id="char-counter">0 / 800 caracteres</div>
+            </div>
+
+            <div class="form-group">
+              <label id="what-happened-label">O que aconteceu?</label>
+              <div class="chip-group" role="group" aria-labelledby="what-happened-label">
+                <label class="chip-option"><input type="radio" name="what-happened" value="bullying" /><span>Bullying</span></label>
+                <label class="chip-option"><input type="radio" name="what-happened" value="cyberbullying" /><span>Cyberbullying</span></label>
+                <label class="chip-option"><input type="radio" name="what-happened" value="preconceito" /><span>Preconceito</span></label>
+                <label class="chip-option"><input type="radio" name="what-happened" value="ameaca" /><span>Ameaça</span></label>
+                <label class="chip-option"><input type="radio" name="what-happened" value="exclusao" /><span>Exclusão</span></label>
+                <label class="chip-option"><input type="radio" name="what-happened" value="colegas" /><span>Problema com colegas</span></label>
+                <label class="chip-option"><input type="radio" name="what-happened" value="outro" /><span>Outro</span></label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label id="feeling-label">Como você está se sentindo?</label>
+              <div class="chip-group" role="group" aria-labelledby="feeling-label">
+                <label class="chip-option"><input type="radio" name="feeling" value="triste" /><span>Triste</span></label>
+                <label class="chip-option"><input type="radio" name="feeling" value="medo" /><span>Com medo</span></label>
+                <label class="chip-option"><input type="radio" name="feeling" value="ansioso" /><span>Ansioso(a)</span></label>
+                <label class="chip-option"><input type="radio" name="feeling" value="raiva" /><span>Com raiva</span></label>
+                <label class="chip-option"><input type="radio" name="feeling" value="confuso" /><span>Confuso(a)</span></label>
+                <label class="chip-option"><input type="radio" name="feeling" value="nao-sei" /><span>Não sei explicar</span></label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Enviar relato anonimamente
+            </button>
+          </form>
+        </div>
+
+        <!-- CHAT SIMULADO -->
+        <div class="reveal">
+          <h2 style="margin-bottom: 0.6rem;">Converse com alguém</h2>
+          <p style="margin-bottom: var(--space-sm);">
+            Em uma escola real, um canal como este poderia permitir que estudantes entrassem em contato com profissionais responsáveis pela
+            escuta e acolhimento. Neste projeto, o chat abaixo é apenas uma <strong>simulação</strong> e não possui comunicação real.
+          </p>
+
+          <div class="chat-widget">
+            <div class="chat-header">
+              <span class="status-dot" aria-hidden="true"></span>
+              <div class="chat-header-text">
+                <strong>Equipe de Escuta</strong>
+                <span>Atendimento simulado</span>
+              </div>
+            </div>
+
+            <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-label="Conversa simulada">
+              <div class="chat-bubble bot">Olá! Como podemos ajudar?</div>
+            </div>
+
+            <form class="chat-input-row" id="chat-form">
+              <label for="chat-input" class="visually-hidden">Digite uma mensagem</label>
+              <input type="text" id="chat-input" name="chat-input" placeholder="Digite uma mensagem..." autocomplete="off" maxlength="300" />
+              <button type="submit" class="chat-send" aria-label="Enviar mensagem">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              </button>
+            </form>
+          </div>
+          <p class="chat-disclaimer"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Simulação acadêmica — as respostas são geradas automaticamente por palavras-chave, sem comunicação real com profissionais.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRASES DE ACOLHIMENTO -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Para lembrar sempre</span>
+          <h2>Frases de acolhimento</h2>
+        </div>
+        <div class="quote-card reveal" style="max-width: 720px; margin-inline: auto;">
+          <p class="quote-text" id="quote-text">Você merece ser tratado com respeito.</p>
+          <button type="button" class="btn btn-warm" id="new-quote-btn" style="margin-top: var(--space-sm);">
+            <i class="fa-solid fa-sparkles" aria-hidden="true"></i> Nova mensagem
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL DE RESPOSTA APÓS ENVIO DO RELATO -->
+  <div class="modal-overlay" id="listening-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-icon"><i class="fa-solid fa-heart" aria-hidden="true"></i></div>
+      <h2 id="modal-title">Obrigado por confiar neste espaço</h2>
+      <p>O que você sente importa. Você não precisa enfrentar situações difíceis sozinho.</p>
+      <p>Se isso estiver acontecendo com você, converse com um professor, pedagogo, direção, familiar ou outro adulto de confiança.</p>
+      <p><strong>Pedir ajuda não é fraqueza. É coragem.</strong></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="modal-to-help">Quero conhecer formas de pedir ajuda</button>
+        <button type="button" class="btn btn-secondary" id="modal-close">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">
+            <span class="brand-mark"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            Portal de Apoio ao Estudante
+          </div>
+          <p>Informação, respeito e acolhimento.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="escuta.html">Escuta</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="informacoes.html">Informações</a></li>
+            <li><a href="referencias.html">Referências</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Aviso importante</h4>
+          <div class="footer-warning">
+            <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+            <span>Este site é um projeto educacional. O canal de escuta apresentado é apenas uma simulação e não substitui serviços profissionais de apoio.</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        Projeto acadêmico desenvolvido para fins educacionais.
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Voltar ao topo da página">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
